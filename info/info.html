@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>경력기술서_김하늘</title>
+    <!-- 구글 웹폰트 Noto Sans KR 적용 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* ----------------------------------
+         * 1. 전역 및 출력 표준 프리셋
+         * ---------------------------------- */
+        :root {
+            --primary: #0f172a;       /* 슬레이트 딥 블랙 */
+            --accent: #0f172a;        /* 신뢰감을 주는 로열 블루 */
+            --accent-bg: #f0f6ff;     /* 연한 블루 배경색 (기술 배지용) */
+            --text-dark: #1e293b;     /* 본문 텍스트 */
+            --text-muted: #475569;    /* 서브 설명 및 이력 내용 */
+            --text-light: #64748b;    /* 메타데이터 및 기간 표시 */
+            --border-color: #cbd5e1;  /* 메인 구분선 */
+            --border-light: #e2e8f0;  /* 서브 구분선 */
+            --bg-page: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #f1f5f9; /* 브라우저 뷰어 전용 배경 */
+            color: var(--text-dark);
+            line-height: 1.6;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        /* ----------------------------------
+         * 2. A4 용지 규격 통제 (인쇄 시 정확히 2장 분할)
+         * ---------------------------------- */
+        .page {
+            width: 210mm;
+            height: 297mm;
+            padding: 22mm 20mm 18mm 20mm; /* 최적의 여백비율 설정 */
+            margin: 30px auto;
+            background-color: var(--bg-page);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* ----------------------------------
+         * 3. 타이틀 및 섹션 디자인
+         * ---------------------------------- */
+        .header-title-box {
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 12px;
+            margin-bottom: 24px;
+        }
+
+        /* 이름과 연락처를 가로 정렬하기 위한 Flex 레이아웃 */
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .header-title-box h1 {
+            font-size: 30px;
+            font-weight: 900;
+            color: var(--primary);
+            letter-spacing: -0.04em;
+            line-height: 1;
+        }
+
+        /* 이름 옆 연락처 스타일 */
+        .header-contact {
+            font-size: 13.5px;
+            font-weight: 500;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 2px;
+        }
+
+        .header-contact a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .header-contact a:hover {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+
+        .header-contact-divider {
+            color: var(--border-color);
+        }
+
+        /* 공통 대분류 섹션 타이틀 */
+        .section {
+            margin-bottom: 24px;
+        }
+
+        .section:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .section-number {
+            font-size: 13px;
+            font-weight: 900;
+            background-color: var(--primary);
+            color: #ffffff;
+            width: 22px;
+            height: 22px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.02em;
+            text-transform: uppercase;
+        }
+
+        .section-header::after {
+            content: '';
+            flex-grow: 1;
+            height: 1px;
+            background-color: var(--border-color);
+        }
+
+        /* ----------------------------------
+         * 4. 세부 항목별 레이아웃 스타일
+         * ---------------------------------- */
+
+        /* 1. 자기소개 스타일 */
+        .profile-desc {
+            font-size: 13.5px;
+            color: var(--text-dark);
+            text-align: justify;
+            word-break: keep-all;
+            line-height: 1.65;
+        }
+
+        /* 2. 인적사항 스타일 (Grid 배치) */
+        .personal-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            background-color: #fafbfd;
+            border: 1px solid var(--border-light);
+            border-radius: 6px;
+            padding: 16px 20px;
+        }
+
+        .personal-item {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .personal-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-light);
+            text-transform: uppercase;
+        }
+
+        .personal-val {
+            font-size: 13.5px;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .personal-val a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        /* ----------------------------------
+         * 5. 상세 프로젝트 레이아웃 (경력기술서 코어)
+         * ---------------------------------- */
+        .project-detailed-card {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            height: 100%;
+        }
+
+        .proj-main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 8px;
+        }
+
+        .proj-title-area h3 {
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--primary);
+            letter-spacing: -0.02em;
+        }
+
+        .proj-meta-area {
+            text-align: right;
+        }
+
+        .proj-company {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--accent);
+            display: block;
+        }
+
+        .proj-date {
+            font-size: 12px;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        /* 메타 테이블 (직급, 소속, 역할 등) */
+        .proj-meta-table {
+            width: 100%;
+            background-color: #fafbfd;
+            border: 1px solid var(--border-light);
+            border-radius: 6px;
+            border-collapse: collapse;
+        }
+
+        .proj-meta-table td {
+            padding: 8px 12px;
+            font-size: 12.5px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .proj-meta-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .meta-th {
+            font-weight: 700;
+            color: var(--text-muted);
+            width: 15%;
+            background-color: #f1f5f9;
+            text-align: center;
+        }
+
+        .meta-td {
+            color: var(--text-dark);
+            width: 35%;
+        }
+
+        /* 기술 스택 배지 컨테이너 */
+        .tech-stack-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .tech-badge {
+            font-size: 11px;
+            background-color: var(--accent-bg);
+            color: var(--accent);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 500;
+            border: 1px solid rgba(37, 99, 235, 0.1);
+        }
+
+        /* 프로젝트 내용 블록 */
+        .proj-section-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .proj-section-title::before {
+            content: "";
+            display: inline-block;
+            width: 3px;
+            height: 12px;
+            background-color: var(--accent);
+            border-radius: 2px;
+        }
+
+        .proj-bullet-list {
+            padding-left: 2px;
+        }
+
+        .proj-bullet-list li {
+            font-size: 13px;
+            position: relative;
+            padding-left: 14px;
+            color: var(--text-muted);
+            text-align: justify;
+        }
+
+        .proj-bullet-list li::before {
+            content: "•";
+            color: var(--accent);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            font-size: 14px;
+            top: -1px;
+        }
+
+        /* 문제 해결 트러블슈팅 카드 */
+        .troubleshooting-card {
+            background-color: #f8fafc;
+            border: 1px solid var(--border-light);
+            border-left: 4px solid var(--border-light);
+            border-radius: 0 6px 6px 0;
+            padding: 12px 16px;
+            margin-top: 4px;
+            margin-bottom: 16px;
+        }
+
+        .trouble-block {
+            margin-bottom: 8px;
+        }
+
+        .trouble-block:last-child {
+            margin-bottom: 0;
+        }
+
+        /*.trouble-block ul {*/
+        /*    margin-left: 16px;*/
+        /*}*/
+
+        .trouble-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #0f172a; /* 경고 레드 계열 */
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-bottom: 2px;
+        }
+
+        .action-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #0f172a; /* blue */
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-bottom: 2px;
+        }
+
+        .solve-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #0f172a; /* 안심 그린 계열 */
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-bottom: 2px;
+        }
+
+        .trouble-text {
+            font-size: 12.5px;
+            color: var(--text-dark);
+            line-height: 1.55;
+            text-align: justify;
+        }
+
+        .trouble-text li {
+            list-style: none;
+        }
+
+        /* 리스트 스타일 테이블 (자격증, 수상 등) */
+        .list-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .list-table tr {
+            border-bottom: 1px dashed var(--border-light);
+        }
+
+        .list-table tr:last-child {
+            border-bottom: none;
+        }
+
+        .list-table td {
+            padding: 8px 0;
+            font-size: 13px;
+        }
+
+        .company-block {
+            border-left: 3px solid var(--border-light);
+            padding-left: 16px;
+            margin-bottom: 22px;
+        }
+
+        .company-meta-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .company-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .company-role {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--accent);
+            margin-left: 8px;
+        }
+
+        .company-period {
+            font-size: 12.5px;
+            font-weight: 500;
+            color: var(--text-light);
+        }
+
+        .company-intro {
+            font-size: 12.5px;
+            color: var(--text-light);
+            font-style: italic;
+            margin-bottom: 8px;
+        }
+
+        /* 푸터 전용 */
+        .page-footer {
+            text-align: center;
+            font-size: 11px;
+            color: var(--text-light);
+            border-top: 1px solid var(--border-light);
+            padding-top: 10px;
+            margin-top: auto;
+        }
+
+        /* ----------------------------------
+         * 6. PDF 고품질 인쇄 제어 매체
+         * ---------------------------------- */
+        @media print {
+            body {
+                background-color: #ffffff;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .page {
+                margin: 0;
+                box-shadow: none;
+                page-break-after: always;
+                width: 210mm;
+                height: 297mm;
+            }
+
+            @page {
+                size: A4 portrait;
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page">
+    <div>
+        <!-- 경력기술서 헤더 (이름 및 핵심 요약) -->
+        <div class="header-title-box">
+            <div class="header-flex">
+                <h1>김 하 늘</h1>
+                <div class="header-contact">
+                    <a>khaneul_c@naver.com</a>
+                    <span class="header-contact-divider">|</span>
+                    <span>010-3530-7282</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. 핵심 역량 기술 (Core Competencies) -->
+        <div class="section">
+                <!-- 프로젝트 상세 영역 -->
+                <div class="project-detailed-card">
+                    <div class="proj-main-header">
+                        <div class="proj-title-area">
+                            <h3>01. CQRS 기반 단말 정보 조회 서비스 분리</h3>
+                        </div>
+                        <div class="proj-meta-area">
+                            <span class="proj-company">원스토어</span>
+                            <span class="proj-date">2026.01</span>
+                        </div>
+                    </div>
+
+                    <!-- 메타데이터 표 -->
+                    <table class="proj-meta-table">
+                        <tr>
+                            <td class="meta-th">참여 인원</td>
+                            <td class="meta-td">백엔드 2명</td>
+                            <td class="meta-th">역할 범위</td>
+                            <td class="meta-td">Query 서비스 분리 설계 및 구현</td>
+                        </tr>
+                        <tr>
+                            <td class="meta-th">기술</td>
+                            <td class="meta-td" colspan="3">
+                                <div class="tech-stack-container">
+                                    <span class="tech-badge">Java</span>
+                                    <span class="tech-badge">Spring Boot</span>
+                                    <span class="tech-badge">MySQL</span>
+                                    <span class="tech-badge">CQRS</span>
+                                    <span class="tech-badge">Replica</span>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <div>
+                        <div class="proj-section-title">배경 및 문제</div>
+
+                        <div class="troubleshooting-card">
+                            <div class="trouble-block">
+                                <ul class="trouble-text proj-bullet-list">
+                                    <li>기존에는 Command(쓰기)와 Query(조회)가 하나의 서비스에 함께 구성되어 있었음</li>
+                                    <li>쓰기 요청 증가로 서비스 부하가 커질 경우, 동일 서비스의 단말 정보 조회 API까지 영향을 받을 수 있는 구조였음</li>
+                                    <li>해당 조회 API는 사용자가 로그인한 후 메인 화면에 진입하기 위해 필요한 정보를 제공하고 있어, 조회 지연이나 오류가 사용자 핵심 플로우에 직접 영향을 줄 수 있었음</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="proj-section-title">설계 및 구현</div>
+                        <div class="troubleshooting-card">
+                            <div class="trouble-block">
+                                <ul class="trouble-text proj-bullet-list">
+                                    <li>단순히 DB Replica를 추가하는 방식이 아니라, 쓰기와 조회의 영향 범위를 애플리케이션 레벨에서 분리하기 위해 Command / Query 서비스를 독립적으로 분리</li>
+                                    <li>Command 서비스는 기존 Master DB를 사용하고, Query 서비스는 Replica DB를 조회하도록 구성</li>
+                                    <li>Query 서비스를 독립적으로 배포하고 트래픽에 따라 별도로 확장할 수 있도록 구성</li>
+                                    <li>Replica 사용에 따른 데이터 지연 가능성을 검토하고, 해당 단말 정보 조회는 수초 수준의 지연이 허용되는 영역임을 확인하여 최종적 일관성 기반의 조회 구조를 적용</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="proj-section-title">결과</div>
+                        <div class="troubleshooting-card">
+                            <div class="trouble-block">
+                                <ul class="trouble-text proj-bullet-list">
+                                    <li>쓰기 트래픽 증가 및 Command 서비스 장애가 조회 기능으로 전파되는 영향을 최소화</li>
+                                    <li>조회 서비스를 독립적으로 배포·확장할 수 있는 구조로 개선하여 사용자 핵심 플로우의 안정성 확보</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <div class="page-footer">3 / 7</div>
+</div>
+
+<div class="page">
+    <div>
+        <div class="project-detailed-card">
+            <div>
+            </div>
+            <div class="proj-main-header">
+                <div class="proj-title-area">
+                    <h3>02. 전시 시스템 조회 쿼리 성능 최적화</h3>
+                </div>
+                <div class="proj-meta-area">
+                    <span class="proj-company">원스토어</span>
+                    <span class="proj-date">2025.09</span>
+                </div>
+            </div>
+
+            <!-- 메타데이터 표 -->
+            <table class="proj-meta-table">
+                <tr>
+                    <td class="meta-th">참여 인원</td>
+                    <td class="meta-td">백엔드 1명</td>
+                    <td class="meta-th">역할</td>
+                    <td class="meta-td">전시 시스템 백엔드 개발 및 DB 조회 성능 최적화</td>
+                </tr>
+                <tr>
+                    <td class="meta-th">기술 스택</td>
+                    <td class="meta-td" colspan="3">
+                        <div class="tech-stack-container">
+                            <span class="tech-badge">Java</span>
+                            <span class="tech-badge">Spring Boot</span>
+                            <span class="tech-badge">Mybatis</span>
+                            <span class="tech-badge">MySQL</span>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+
+            <!-- 문제 해결 트러블 슈팅 코너 (상세 기입) -->
+            <div>
+                <div class="proj-section-title">배경 및 문제</div>
+                <div class="troubleshooting-card">
+                    <div class="trouble-block">
+                        <ul class="trouble-text proj-bullet-list">
+                            <li>월간 10억 건 이상, 최대 2,000 TPS 규모의 서비스에서 전시 시스템 개편을 진행하며 신규 테이블 및 조회 API를 개발</li>
+                            <li>대규모 트래픽 환경에서 신규 조회 구조가 운영 이후 DB 병목으로 이어지지 않도록 개발 단계부터 SQL 실행계획을 검토하고 성능을 검증할 필요가 있었음</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="proj-section-title">설계 및 구현</div>
+                <div class="troubleshooting-card">
+                    <div class="trouble-block">
+                        <ul class="trouble-text proj-bullet-list">
+                            <li>MyBatis 기반으로 구현된 신규 조회 API의 SQL에 대해 실행계획을 분석하고, WHERE 조건 및 데이터 접근 경로를 기준으로 조회 비용을 검토</li>
+                            <li>실행계획에서 Using temporary가 발생하는 조회 쿼리를 확인하고 데이터 접근 패턴을 분석</li>
+                            <li>해당 조회에 적합한 인덱스를 설계·추가하여 DB가 보다 효율적으로 데이터를 조회할 수 있도록 개선</li>
+                            <li>인덱스 적용 후 실행계획을 재확인하여 기존 Using temporary 처리가 제거된 것을 검증</li>
+                            <li>신규 조회 API에 대해 동일한 방식으로 실행계획을 검토하여 대규모 트래픽 환경에서 성능 저하 가능성을 사전에 확인</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="proj-section-title">결과</div>
+                <div class="troubleshooting-card">
+                    <div class="trouble-block">
+                        <ul class="trouble-text proj-bullet-list">
+                            <li>인덱스 최적화를 통해 실행계획의 불필요한 임시 테이블 처리를 제거</li>
+                            <li>신규 전시 시스템의 DB 조회 성능을 사전에 검증하고 안정적인 조회 구조 구축</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-footer">4 / 7</div>
+</div>
+
+<div class="page">
+    <div>
+        <div class="project-detailed-card">
+            <div>
+            </div>
+            <div class="proj-main-header">
+                <div class="proj-title-area">
+                    <h3>03. Bloom Filter 기반 DB 부하 최적화</h3>
+                </div>
+                <div class="proj-meta-area">
+                    <span class="proj-company">원스토어</span>
+                    <span class="proj-date">2025.05</span>
+                </div>
+            </div>
+
+            <!-- 메타데이터 표 -->
+            <table class="proj-meta-table">
+                <tr>
+                    <td class="meta-th">참여 인원</td>
+                    <td class="meta-td">백엔드 3명</td>
+                    <td class="meta-th">역할</td>
+                    <td class="meta-td">원인 분석 및 Bloom Filter 기반 필터링 구조 설계·구현</td>
+                </tr>
+                <tr>
+                    <td class="meta-th">기술 스택</td>
+                    <td class="meta-td" colspan="3">
+                        <div class="tech-stack-container">
+                            <span class="tech-badge">Java</span>
+                            <span class="tech-badge">Spring Boot</span>
+                            <span class="tech-badge">MySQL</span>
+                            <span class="tech-badge">Caffeine</span>
+                            <span class="tech-badge">Bloom Filter</span>
+                            <span class="tech-badge">Grafana</span>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+
+            <!-- 문제 해결 트러블 슈팅 코너 (상세 기입) -->
+            <div>
+                <div class="proj-section-title">배경 및 문제</div>
+                <div class="troubleshooting-card">
+                    <div class="trouble-block">
+                        <ul class="trouble-text proj-bullet-list">
+                            <li>기존 시스템은 유입되는 요청 데이터마다 DB를 조회하는 구조였으며, 실제 DB에 존재하지 않는 데이터에 대한 조회가 반복적으로 발생</li>
+                            <li>약 1,000건의 요청이 유입되더라도 실제 DB에 존재하는 데이터는 약 10건 수준으로, 존재하지 않는 데이터에 대한 불필요한 DB 조회 비중이 높았음</li>
+                            <li>특정 시간대 트래픽 집중으로 DB CPU 사용률이 80% 이상까지 상승했으며, 단순 인프라 확장만으로 해결하기보다 DB에 전달되는 불필요한 요청 자체를 줄이는 방향으로 개선할 필요가 있었음</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="proj-section-title">설계 및 구현</div>
+                <div class="troubleshooting-card">
+                    <div class="trouble-block">
+                        <ul class="trouble-text proj-bullet-list">
+                            <li>DB에 존재하는 약 25만 건의 정상 데이터를 모두 애플리케이션 메모리에 적재하는 방식은 메모리 사용량 측면에서 비효율적이라고 판단</li>
+                            <li>반복적으로 유입되는 비정상 데이터를 대상으로 Bloom Filter를 적용하여 DB 조회 전 1차 필터링하는 구조를 설계</li>
+                            <li>Bloom Filter의 False Positive 가능성 때문에 "존재할 수 있다"고 판단된 데이터를 즉시 폐기하지 않고, DB 조회를 통해 실제 존재하지 않는 것으로 확인된 데이터를 별도 Local Cache에 저장하여 2차 검증</li>
+                            <li>확정된 비정상 데이터 Cache에는 5분 TTL을 적용하여 특정 시간대 반복 요청으로 인한 DB 부하를 단시간에 줄이도록 구성</li>
+                            <li>운영 과정에서 Bloom Filter의 False Positive 비율 변화를 모니터링하고, 저부하 시간대에 Filter를 재초기화할 수 있도록 별도의 초기화 API를 구현</li>
+                            <li>Grafana를 통해 약 1개월간 캐시 및 필터 관련 지표를 모니터링하며 운영 안정성을 확인</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="proj-section-title">결과</div>
+                <div class="troubleshooting-card">
+                    <div class="trouble-block">
+                        <ul class="trouble-text proj-bullet-list">
+                            <li>DB CPU 사용률 80% 이상 → 약 30%로 감소</li>
+                            <li>불필요한 DB 접근을 애플리케이션 단계에서 사전에 차단하여 트래픽 집중 시간대의 DB 부하 완화</li>
+                            <li>단순히 Bloom Filter를 적용하는 데 그치지 않고 False Positive 및 운영 상태를 고려한 2단계 검증 및 재초기화 구조 구축</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-footer">5 / 7</div>
+</div>
+
+<div class="page">
+    <div>
+        <div class="project-detailed-card">
+            <div>
+            </div>
+            <div class="proj-main-header">
+                <div class="proj-title-area">
+                    <h3>04. Outbox 패턴 기반 통신사 연동 신뢰성 확보</h3>
+                </div>
+                <div class="proj-meta-area">
+                    <span class="proj-company">스테이지파이브</span>
+                    <span class="proj-date">2023.10</span>
+                </div>
+            </div>
+
+            <!-- 메타데이터 표 -->
+            <table class="proj-meta-table">
+                <tr>
+                    <td class="meta-th">참여 인원</td>
+                    <td class="meta-td">백엔드 1명</td>
+                    <td class="meta-th">역할</td>
+                    <td class="meta-td">통신사 연동 메시지 처리 파이프라인 설계 및 구현</td>
+                </tr>
+                <tr>
+                    <td class="meta-th">기술 스택</td>
+                    <td class="meta-td" colspan="3">
+                        <div class="tech-stack-container">
+                            <span class="tech-badge">Java</span>
+                            <span class="tech-badge">Spring Boot</span>
+                            <span class="tech-badge">MySQL</span>
+                            <span class="tech-badge">AWS SNS/SQS</span>
+                            <span class="tech-badge">Spring Batch</span>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+
+            <!-- 문제 해결 트러블 슈팅 코너 (상세 기입) -->
+            <div>
+                <div class="proj-section-title">배경 및 문제</div>
+                <div class="troubleshooting-card">
+                    <ul class="trouble-text proj-bullet-list">
+                        <li>통신사에서 전달받은 메시지를 수신 후 바로 후속 처리하는 구조에서는 후속 처리 과정에서 장애가 발생할 경우 전달받은 메시지가 유실될 수 있었음</li>
+                        <li>네트워크 장애 등으로 수신 성공 응답이 전달되지 않으면 통신사에서 동일 메시지를 재전송하는 구조였기 때문에, 메시지 유실뿐 아니라 중복 수신까지 고려할 필요가 있었음</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="proj-section-title">설계 및 구현</div>
+            <div class="troubleshooting-card">
+                <div class="trouble-block">
+                    <ul class="trouble-text proj-bullet-list">
+                        <li>메시지를 수신한 즉시 후속 처리를 수행하지 않고, 먼저 MySQL의 Outbox 테이블에 메시지를 영속화</li>
+                        <li>DB 저장에 성공한 경우에만 통신사에 수신 성공 응답을 반환하도록 수신 성공의 기준을 DB 저장으로 정의</li>
+                        <li>DB 저장 이후 SNS 발행 및 후속 처리는 별도의 Batch가 Outbox 데이터를 Polling하여 수행하도록 분리</li>
+                        <li>SNS 발행 또는 후속 처리에 실패하더라도 Outbox에 원본 메시지가 남아 있어 Batch 재시도를 통해 복구할 수 있도록 구성</li>
+                        <li>통신사의 재전송으로 동일 메시지가 다시 유입되는 경우를 고려하여 메시지의 고유 ID를 기준으로 중복 저장을 방지</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="proj-section-title">결과</div>
+            <div class="troubleshooting-card">
+                <div class="trouble-block">
+                    <ul class="trouble-text proj-bullet-list">
+                        <li>메시지 수신과 후속 처리를 분리하여 후속 처리 장애가 메시지 유실로 이어지지 않는 구조 구축</li>
+                        <li>발행 및 후속 처리 실패에 대한 재처리 경로 확보</li>
+                        <li>재전송 상황에서도 고유 ID 기반 중복 방지를 적용하여 안정적인 통신사 연동 파이프라인 구현</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2페이지 푸터 -->
+    <div class="page-footer">6 / 7</div>
+</div>
+
+<div class="page">
+    <div>
+
+        <!-- 프로젝트 상세 영역 -->
+        <div class="project-detailed-card">
+            <div>
+            </div>
+            <div class="proj-main-header">
+                <div class="proj-title-area">
+                    <h3>05. 배송 Tracking 비동기 처리 구조 개선</h3>
+                </div>
+                <div class="proj-meta-area">
+                    <span class="proj-company">스테이지파이브</span>
+                    <span class="proj-date">2023.02</span>
+                </div>
+            </div>
+
+            <!-- 메타데이터 표 -->
+            <table class="proj-meta-table">
+                <tr>
+                    <td class="meta-th">참여 인원</td>
+                    <td class="meta-td">백엔드 1명</td>
+                    <td class="meta-th">역할</td>
+                    <td class="meta-td">배송 Tracking 처리 구조 설계 및 구현</td>
+                </tr>
+                <tr>
+                    <td class="meta-th">기술 스택</td>
+                    <td class="meta-td" colspan="3">
+                        <div class="tech-stack-container">
+                            <span class="tech-badge">Java</span>
+                            <span class="tech-badge">Spring Boot</span>
+                            <span class="tech-badge">AWS SNS/SQS</span>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+
+            <!-- 문제 해결 트러블 슈팅 코너 (상세 기입) -->
+            <div>
+                <div class="proj-section-title">배경 및 문제</div>
+                <div class="troubleshooting-card">
+                    <div class="trouble-block">
+                        <ul class="trouble-text proj-bullet-list">
+                            <li>기존 배송 Tracking Consumer는 SQS 메시지에 주문 ID만 전달받고, 배송사 연동에 필요한 정보를 얻기 위해 주문 서비스를 추가 호출하는 구조였음</li>
+                            <li>배송량이 증가하면 Tracking Consumer의 주문 서비스 호출량도 함께 증가하여 주문 서비스 부하가 커지고, 주문 API에서 502 오류가 발생하는 문제가 발생</li>
+                            <li>주문 서비스 장애가 주문 생성과 같은 사용자 핵심 기능뿐 아니라 배송 상태 조회 지연으로도 이어지는 서비스 간 의존성이 존재했음</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="proj-section-title">설계 및 구현</div>
+                <div class="troubleshooting-card">
+                    <div class="trouble-block">
+                        <ul class="trouble-text proj-bullet-list">
+                            <li>배송사 연동에 필요한 운송장 번호 등 정보를 SQS 메시지에 포함하여 Tracking Consumer가 주문 서비스를 추가 호출하지 않고 배송사 API를 직접 호출하도록 구조 개선</li>
+                            <li>하나의 Queue에서 모든 배송 상태를 처리하던 구조를 배송 상태별 Queue로 분리</li>
+                            <li>배송사 조회 결과 상태가 변경되면 다음 상태의 Queue로 메시지를 전달하고, 상태가 변경되지 않은 경우 동일 Queue에 지연 재처리하도록 구성</li>
+                            <li>상태별 처리 로직을 독립시켜 하나의 Consumer에 복잡한 상태 분기 로직이 집중되지 않도록 개선</li>
+                            <li>배송 상태가 장기간 변경되지 않는 메시지가 무한 재시도되지 않도록 Retry 횟수를 관리하고, 기준을 초과한 메시지는 DLQ로 이동하도록 구성</li>
+                            <li>상태별 Queue를 분리함으로써 Queue 적재량을 기준으로 특정 배송 상태의 처리 지연 여부를 파악할 수 있도록 모니터링 구조 개선</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="proj-section-title">결과</div>
+                <div class="troubleshooting-card">
+                    <div class="trouble-block">
+                        <ul class="trouble-text proj-bullet-list">
+                            <li>배송 Tracking 과정에서 발생하던 주문 서비스에 대한 불필요한 의존성 제거</li>
+                            <li>배송 상태별 처리 흐름을 분리하여 특정 상태의 처리 지연이 다른 상태 처리에 영향을 주지 않도록 개선</li>
+                            <li>Retry 및 DLQ를 적용하여 비정상 메시지를 통제하고 장기 미처리 메시지에 대한 운영 가능성 확보</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-footer">7 / 7</div>
+</div>
+
+
+</body>
+</html>
